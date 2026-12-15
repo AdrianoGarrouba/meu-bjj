@@ -52,15 +52,16 @@ function technicalGraph(results,idx){
  return '<div class="st-section-title"><div><small>02 / ÁRVORE ARCANA</small><h3>'+E(q?'Resultados da busca':cat)+'</h3></div><span>'+results.length+' técnicas</span></div><div class="st-arcane-tabs">'+tabs+'</div><div class="st-graph-controls"><span>'+E(active?.g.split(' / ').pop()||'Nenhuma técnica')+' · '+n+' nós</span><button id="st-zoom-out" aria-label="Diminuir zoom">−</button><button id="st-zoom-reset" aria-label="Ajustar à tela">Ajustar</button><button id="st-zoom-in" aria-label="Aumentar zoom">+</button></div><div class="st-graph-scroll" id="st-graph-scroll" tabindex="0" aria-label="Árvore de técnicas"><div class="st-graph-space" style="width:'+W*graphZoom+'px;height:'+H*graphZoom+'px"><div class="st-graph-world" style="width:'+W+'px;height:'+H+'px;transform:scale('+graphZoom+')"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><defs><radialGradient id="st-arcane-halo"><stop stop-color="'+accent+'" stop-opacity=".18"/><stop offset="1" stop-color="#0a1424" stop-opacity="0"/></radialGradient></defs><rect width="760" height="610" fill="url(#st-arcane-halo)"/>'+stars+[69,126,183,233,268].map(r=>'<circle cx="380" cy="300" r="'+r+'" fill="none" stroke="'+accent+'" stroke-opacity=".16" stroke-dasharray="'+(r===233?'none':'2 8')+'"/>').join('')+edges+'</svg>'+nodes+'</div></div></div><div class="st-orb-legend">'+levels.map((l,i)=>'<span><i style="background:'+colors[i]+'"></i>'+E(l)+'</span>').join('')+'</div><p class="st-graph-caption">Escolha um sub-ramo acima e toque nos círculos para evoluir suas técnicas. As conexões representam famílias de habilidades, não uma ordem obrigatória.</p>';
 }
 function bindGraph(){
- const sc=panel.querySelector('#st-graph-scroll');if(!sc)return;
- const fit=()=>Math.min(1,Math.max(.43,sc.clientWidth/760));
- if(graphReset){graphReset=false;const f=fit();if(Math.abs(graphZoom-f)>.02){graphZoom=f;render();return}graphScroll={x:0,y:0}}
+ const sc=panel.querySelector('#st-graph-scroll');if(!sc||!sc.clientWidth)return;
+ const fit=()=>Math.min(1.25,Math.max(.43,sc.clientWidth/760*1.18));
+ const center=z=>({x:Math.max(0,(760*z-sc.clientWidth)/2),y:Math.max(0,(610*z-sc.clientHeight)/2)});
+ if(graphReset){graphReset=false;const f=fit();graphScroll=center(f);if(Math.abs(graphZoom-f)>.005){graphZoom=f;render();return}}
  sc.scrollLeft=graphScroll.x;sc.scrollTop=graphScroll.y;
  sc.onscroll=()=>{graphScroll={x:sc.scrollLeft,y:sc.scrollTop}};
- const zoom=n=>{graphZoom=Math.max(.43,Math.min(1.6,n));render()};
+ const zoom=n=>{const z=Math.max(.35,Math.min(1.6,n));graphScroll=center(z);graphZoom=z;render()};
  panel.querySelector('#st-zoom-out').onclick=()=>zoom(graphZoom-.15);
  panel.querySelector('#st-zoom-in').onclick=()=>zoom(graphZoom+.15);
- panel.querySelector('#st-zoom-reset').onclick=()=>{graphScroll={x:0,y:0};zoom(fit())};
+ panel.querySelector('#st-zoom-reset').onclick=()=>zoom(fit());
  panel.querySelectorAll('[data-graph-branch]').forEach(b=>b.onclick=()=>{graphBranch=b.dataset.graphBranch;chosen=null;graphReset=true;render()});
 }
 
