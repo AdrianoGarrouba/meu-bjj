@@ -51,7 +51,21 @@ const style=document.createElement('style');style.textContent=`#skilltree{color:
 #skilltree .st-detail.st-arrive{animation:st-detail-arrive .38s ease-out both;transform-origin:50% 12%}
 @keyframes st-detail-arrive{from{opacity:.25;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#skilltree .st-detail.st-arrive{animation:none}#skilltree .st-orb-skill .st-orb-disc{transition:none}}
-`;style.textContent+=`#skilltree .st-arcane-path{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 0;color:#a9bad0;font-size:12px}#skilltree .st-arcane-path button{padding:6px 10px;font-size:12px}#skilltree .st-arcane-path b{color:#e7c17b}#skilltree .st-orb-family .st-rank-number{font-size:24px}#skilltree .st-orb-family .st-orb-disc{width:66px;height:66px;flex-basis:66px}#skilltree .st-graph-scroll.st-arrive{animation:st-detail-arrive .38s ease-out both}@media(prefers-reduced-motion:reduce){#skilltree .st-graph-scroll.st-arrive{animation:none}}`;style.textContent+=`#skilltree .st-performance{margin:18px 0}#skilltree .st-performance button{display:block;margin:8px auto}#skilltree .st-map .st-wing{justify-content:space-around}`;document.head.append(style);
+`;style.textContent+=`#skilltree .st-arcane-path{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 0;color:#a9bad0;font-size:12px}#skilltree .st-arcane-path button{padding:6px 10px;font-size:12px}#skilltree .st-arcane-path b{color:#e7c17b}#skilltree .st-orb-family .st-rank-number{font-size:24px}#skilltree .st-orb-family .st-orb-disc{width:66px;height:66px;flex-basis:66px}#skilltree .st-graph-scroll.st-arrive{animation:st-detail-arrive .38s ease-out both}@media(prefers-reduced-motion:reduce){#skilltree .st-graph-scroll.st-arrive{animation:none}}`;style.textContent+=`#skilltree .st-performance{margin:18px 0}#skilltree .st-performance button{display:block;margin:8px auto}#skilltree .st-map .st-wing{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,84px));justify-content:stretch;align-content:center;align-items:stretch;gap:12px;width:100%;min-width:0}
+#skilltree .st-map button.st-node{width:100%;height:84px;min-height:0;margin:0;display:flex;align-items:center;gap:8px;padding:8px;overflow:hidden}
+#skilltree .st-map .st-node-text{display:grid;grid-template-rows:11px minmax(20px,1fr) 4px 12px;gap:3px;align-content:center;height:100%;min-width:0}
+#skilltree .st-map .st-node-text b{display:flex;align-items:center;line-height:1.12;overflow-wrap:normal;word-break:normal}
+#skilltree .st-map .st-node-text .st-track{height:4px;width:100%;margin:0}
+#skilltree .st-map .st-node-text small{white-space:nowrap;line-height:11px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+#skilltree .st-map{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+#skilltree .st-map .st-wing{grid-template-rows:repeat(4,82px);gap:8px;align-content:start}
+#skilltree .st-map button.st-node{height:82px;padding:6px 5px;gap:5px}
+#skilltree .st-map .st-node-text{grid-template-rows:10px minmax(22px,1fr) 4px 11px;gap:2px}
+#skilltree .st-map .st-node-text b{font-size:11px;overflow-wrap:anywhere}
+#skilltree .st-map .st-node-text small{font-size:8px;letter-spacing:0}
+#skilltree .st-map .st-symbol{flex:0 0 23px;width:23px;height:26px}
+}`;document.head.append(style);
 const norm=s=>slug(s);const find=n=>skills.find(s=>s.n===n);const chain=['De La Riva','De La Riva para Single Leg X','Single Leg X (One-Leg)','Raspagem Single Leg X','Knee Cut','100 kg (Side Control)'];const links=[chain,['Guarda fechada','Tesoura','Toreando','100 kg (Side Control)','Lateral para montada','Arm Lock'],['Borboleta','Borboleta para Single Leg X','Single Leg X (One-Leg)','Raspagem Single Leg X'],['Headquarters','Knee Cut','Knee Cut para lateral','100 kg (Side Control)'],['De La Riva','Berimbolo','Crab Ride','Crab Ride para costas','Costas com ganchos','Mata-leão']];
 
 const emblems=['⚔','◈','↻','➤','✦','⛨','⇄','ϟ'];
